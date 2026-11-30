@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3d4935">
+  <meta name="description" content="Carta de Mely & Yuli Coffee Fashion. Café, bebidas y antojos hechos para disfrutar.">
+  <title>Mely & Yuli — Coffee Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Mely & Yuli, inicio">
+      <span class="brand-mark">M<span>&</span>Y</span>
+      <span class="brand-name">MELY <i>&</i> YULI<small>COFFEE FASHION · LIFE & COFF</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#carta">La carta</a>
+      <a href="#nosotros">Encuéntranos</a>
+    </nav>
+    <button class="admin-trigger" id="adminOpen" type="button"><span aria-hidden="true">⚙</span> Administrar carta</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> UN RINCÓN PARA DISFRUTAR</span>
+        <h1>Un buen café<br>cambia <em>todo.</em></h1>
+        <p>Sabores que enamoran, momentos que se quedan. Te esperamos en Mely & Yuli.</p>
+        <a class="button button-light" href="#carta">Descubre la carta <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Logo de Mely & Yuli Coffee Fashion">
+        <div class="hero-image-wrap"><img src="negocio1.jpeg" alt="Logo Mely & Yuli Coffee Fashion"></div>
+        <span class="hero-caption">COFFEE · FASHION · GOOD VIBES</span>
+        <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✳</span>
+      </div>
+      <div class="hero-bottom"><span>HECHO CON AMOR, SERVIDO CON ESTILO</span><span>LA HABANA, CUBA&nbsp; · &nbsp;DESDE LAS 10:00 AM</span></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="carta">
+      <div class="section-heading">
+        <div><span class="eyebrow eyebrow-dark">BUENO PARA EL ALMA</span><h2>La carta<span class="period">.</span></h2></div>
+        <p>Tu pausa favorita está aquí.<br>Elige algo rico y disfruta el momento.</p>
+      </div>
+      <div class="menu-tools">
+        <div class="category-list" id="categoryFilters" aria-label="Filtrar por categoría"></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar en la carta…" aria-label="Buscar productos"></label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="menu-note"><span>✳</span> ¿Tienes alguna preferencia? Pregúntanos, estaremos felices de ayudarte.</p>
+    </section>
+
+    <section class="visit-section" id="nosotros">
+      <div class="visit-image"><img src="negocio.jpeg" alt="Información de ubicación y horario de Mely & Yuli"></div>
+      <div class="visit-copy">
+        <span class="eyebrow">VEN A VERNOS</span>
+        <h2>Tu mesa<br>te está <em>esperando.</em></h2>
+        <div class="visit-detail"><span class="detail-icon">⌖</span><div><small>DÓNDE ESTAMOS</small><p>164A entre 307 y 309 #37010,<br>La Guardita, Boyeros</p></div></div>
+        <div class="visit-detail"><span class="detail-icon">◷</span><div><small>ABIERTO TODOS LOS DÍAS</small><p>10:00 AM — 7:30 PM</p></div></div>
+        <a class="social-link" href="https://www.instagram.com/m_ycoffeeshoopp/" target="_blank" rel="noreferrer">◎ &nbsp;Síguenos en Instagram <span>@m_ycoffeeshoopp ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="footer-brand" href="#inicio">MELY <i>&</i> YULI</a><span>Un poquito de café, un poquito de felicidad.</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="login-panel" id="adminLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <span class="eyebrow eyebrow-dark">ACCESO PRIVADO</span>
+      <h2 id="loginTitle">Panel de administración</h2>
+      <p>Introduce la contraseña para gestionar la carta.</p>
+      <form id="adminLoginForm">
+        <label for="adminPassword">Contraseña</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" required>
+        <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+        <button class="button button-dark" type="submit">Entrar al panel</button>
+      </form>
+      <button class="text-button login-cancel" id="loginCancel" type="button">Cancelar</button>
+    </section>
+    <section class="admin-panel" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+      <div class="admin-header"><div><span class="eyebrow eyebrow-dark">GESTIÓN DEL NEGOCIO</span><h2 id="adminTitle">Administra tu carta</h2></div><button class="icon-button" id="adminClose" type="button" aria-label="Cerrar panel">×</button></div>
+      <p class="admin-intro">Añade, edita o quita productos. Los cambios se guardan en el servidor y los ven todos los clientes al momento.</p>
+      <div class="admin-layout">
+        <form id="productForm" class="product-form">
+          <h3 id="formHeading">Nuevo producto</h3>
+          <input type="hidden" id="productId">
+          <label>Nombre<input id="productName" required maxlength="60" placeholder="Ej. Cappuccino de la casa"></label>
+          <label>Descripción<textarea id="productDescription" required maxlength="150" rows="3" placeholder="Cuéntale a todos qué lo hace especial"></textarea></label>
+          <div class="form-row">
+            <label>Precio<input id="productPrice" required type="number" min="0" step="0.01" placeholder="0.00"></label>
+            <label>Categoría<select id="productCategory" required></select></label>
+          </div>
+          <label id="newCategoryField" hidden>Nombre de la nueva categoría<input id="newCategoryName" maxlength="40" placeholder="Ej. Postres"></label>
+          <label>Emoji para la tarjeta<input id="productEmoji" maxlength="8" value="☕" placeholder="☕"></label>
+          <label class="checkbox-label"><input id="productIsNew" type="checkbox"> Marcar como «Nuevo ✨»</label>
+          <label class="photo-upload">Foto del producto (opcional)<input id="productImage" type="file" accept="image/*"><small>Selecciona una imagen desde tu dispositivo.</small></label>
+          <div class="photo-preview" id="photoPreview" hidden><img id="photoPreviewImage" alt="Vista previa de la foto del producto"><button class="text-button" id="removePhoto" type="button">Quitar foto</button></div>
+          <div class="form-actions"><button class="button button-dark" type="submit" id="saveProduct">Añadir producto</button><button class="text-button" type="button" id="cancelEdit" hidden>Cancelar edición</button></div>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+        <div class="admin-products"><div class="admin-list-heading"><h3>Productos <span id="productCount"></span></h3><span>EDITA O ELIMINA</span></div><div id="adminProductList" class="admin-product-list"></div></div>
+      </div>
+      <p class="admin-footnote">Tu sesión se mantiene abierta unas horas en este navegador. <button class="text-button" id="adminLogout" type="button">Cerrar sesión</button></p>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
