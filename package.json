@@ -1,0 +1,17 @@
+{
+  "name": "mely-yuli-carta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carta online de Mely & Yuli con panel de administración",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
